@@ -1,4 +1,4 @@
-# Skin Cancer Detection Frontend
+# Cancer Detection Frontend
 
 Steps to run server
 

@@ -3,7 +3,8 @@ import cv2
 import numpy as np
 from flask import Flask, request, jsonify
 
-model = load_model('my_skin_disease_pred_model.h5')
+# load a TensorFlow model; replace with your own cancer detection model file
+model = load_model('my_skin_disease_pred_model.h5')  # rename as needed
 
 # Define class names
 class_names = {

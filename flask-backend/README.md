@@ -1,4 +1,4 @@
-# Skin Cancer Detection Backend (Flask)
+# Cancer Detection Backend (Flask)
 
 Command to run server
 

@@ -8,13 +8,13 @@ function Home() {
 
     return (
         <HomeChild className="flex flex-col gap-8 items-center justify-center text-center">
-            <Heading1 text="Take your Skin Cancer Test Now!" />
-            <p className="text-xl">
-                Skin cancers are cancers that arise from the skin. They are due to the development of abnormal cells in the skin. <br /> Machine learning and neural networks can analyze images of moles and lesions to identify suspicious patterns, aiding in early detection.
+            <Heading1 text="Take your Cancer Detection Test Now!" className="animate-pulse" />
+            <p className="text-lg md:text-xl max-w-2xl leading-relaxed">
+                Cancer refers to the uncontrolled growth of abnormal cells in the body. <br /> Machine learning and neural networks can analyze medical images to identify suspicious patterns, aiding in early detection.
             </p>
-            <div className="flex justify-center gap-5 items-center">
-                <Button text="Take a test" onClick={() => navigate("/take-a-test")}/>
-                <Button text="How it works?" filled={false}/>
+            <div className="flex flex-col sm:flex-row justify-center gap-5 items-center w-full">
+                <Button text="Take a test" onClick={() => navigate("/take-a-test")} className="w-full sm:w-auto hover:scale-105 transform transition"/>
+                <Button text="How it works?" filled={false} onClick={() => navigate("/how-it-works")} className="w-full sm:w-auto hover:scale-105 transform transition"/>
             </div>
         </HomeChild>
     )

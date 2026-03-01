@@ -5,6 +5,8 @@ import Login from "./pages/Login.jsx";
 import SignUp from "./pages/SignUp.jsx";
 import TakeATest from "./pages/home/TakeATest.jsx";
 import TestResults from "./pages/home/TestResults.jsx";
+import HowItWorks from "./pages/home/HowItWorks.jsx";
+import ContactUs from "./pages/ContactUs.jsx";
 import {authUserHomeLoader, sharedResultsLoader, testResultsLoader} from "./utils.js";
 import EmptyState from "./pages/home/EmptyState.jsx";
 import notFoundImg from "./assets/404_error.svg";
@@ -19,6 +21,14 @@ const router = createBrowserRouter([
             {
                 path: "/",
                 element: <Home />
+            },
+            {
+                path: "/how-it-works",
+                element: <HowItWorks />
+            },
+            {
+                path: "/contact-us",
+                element: <ContactUs />
             },
             {
                 path: "/take-a-test",

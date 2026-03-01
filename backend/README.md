@@ -1,4 +1,4 @@
-# Skin Cancer Detection Backend (Express)
+# Cancer Detection Backend (Express)
 
 Steps to run server
 

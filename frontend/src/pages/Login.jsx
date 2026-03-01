@@ -21,14 +21,15 @@ function Login() {
     const [error, setError] = useState(undefined);
 
     const handleLoginBtnClick = () => {
+        if (!validateEmail(email) || password.trim().length < 4) {
+            setError("Please enter a valid email and password.");
+            return;
+        }
         setLoading(true);
 
         axios.post(API_BASE_URL + LOGIN_ROUTE, {
             email, password
         }, {
-            headers: {
-                'Content-Type': "application/x-www-form-urlencoded"
-            },
             withCredentials: true
         }).then(response => {
 
@@ -67,7 +68,7 @@ function Login() {
 
                 <Link to="/forgotpassword" className="font-semibold self-end">Forgot Password?</Link>
 
-                <Button text="Login"  className="self-stretch mt-2 py-2" disabled={!validateEmail(email) || password.trim().length < 4} onClick={handleLoginBtnClick}/>
+                <Button text="Login"  className="self-stretch mt-2 py-2" onClick={handleLoginBtnClick}/>
                 <p className="mt-2">
                     Don't have a account? <Link to="/signup" className="font-semibold underline">Sign Up</Link>
                 </p>

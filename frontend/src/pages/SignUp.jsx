@@ -25,14 +25,17 @@ function SignUp() {
     const [error, setError] = useState(undefined);
 
     const signUpBtnClick = () => {
+        // local validation to give immediate feedback
+        if (name.trim().length === 0 || !validateEmail(email) || password.trim().length < 4) {
+            setError("Please fill all fields correctly.");
+            return;
+        }
+        console.log('signUpBtnClick fired', {name, email, password});
         setLoading(true);
 
         axios.post(API_BASE_URL + SIGNUP_ROUTE, {
             name, email, password
         }, {
-            headers: {
-                'Content-Type': "application/x-www-form-urlencoded"
-            },
             withCredentials: true
         }).then(response => {
 
@@ -73,7 +76,7 @@ function SignUp() {
                 <span className="self-start mt-2 font-semibold">Password</span>
                 <TextInput type="password" minLength={4} maxLength={15} value={password} onChange={e => setPassword(e.target.value)}/>
 
-                <Button text="Signup" className="self-stretch mt-2 py-2" onClick={signUpBtnClick} disabled={name.trim().length === 0 || !validateEmail(email) || password.trim().length < 4}/>
+                <Button text="Signup" className="self-stretch mt-2 py-2" onClick={signUpBtnClick} />
                 <p className="mt-2">
                    Already have a account? <Link to="/login" className="font-semibold underline">Login</Link>
                 </p>

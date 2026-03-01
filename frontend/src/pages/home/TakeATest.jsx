@@ -81,7 +81,7 @@ function TakeATest() {
             <div className="w-full grid grid-cols-2 justify-center content-center gap-y-8 gap-x-6">
                 <Heading1 text="Take a test!" className="col-span-full"/>
                 <p className="col-span-full text-center text-xl">
-                    Upload a clear image of your skin concern for a potential risk assessment. Early Detection is key!
+                    Upload a clear medical image for a cancer risk assessment. Early detection is key!
                 </p>
                 <div onDrop={handleFileDrop} onDragOver={handleDragOver} onClick={handleBrowseClick}
                      className="col-span-full lg:col-span-1 border border-black border-dashed rounded flex py-4 flex-col items-center justify-center cursor-pointer gap-4 transition hover:bg-[rgb(0,0,0,.1)]">
@@ -93,7 +93,7 @@ function TakeATest() {
                         Supported formats: JPEG, PNG
                     </span>
                 </div>
-                <input type="file" ref={fileRef} name="skinImage" onChange={handleFileChange} accept="image/png, image/jpeg" className="hidden"/>
+                <input type="file" ref={fileRef} name="medicalImage" onChange={handleFileChange} accept="image/png, image/jpeg" className="hidden"/>
                 <div className="col-span-full lg:col-span-1 grid grid-cols-2 p-3 auto-rows-max gap-4">
                     <h2 className="font-semibold text-2xl col-span-full">Sample Images</h2>
                     <SampleImage imgSrc={sampleImage1}/>
